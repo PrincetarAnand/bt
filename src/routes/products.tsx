@@ -3,43 +3,16 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { ArrowRight, Check, Download } from "lucide-react";
 import { machines } from "@/data/machines";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/products")({
   head: () => ({
-    meta: [
-      { title: "Bottle Filling, Soda & Jar Rinsing Machines | BTech Aqua" },
-      {
-        name: "description",
-        content:
-          "Explore BTech Aqua's machine range: water bottle filling machines, automatic & manual fillers, soda and goli soda filling machines, and 20 L jar rinsing machines.",
-      },
-      {
-        name: "keywords",
-        content:
-          "water bottle filling machine, manual bottle filling machine, soda machine, automatic filling machine, goli soda filling machine, manual filling machine, soda filling machine, jar rinsing machine",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://btechaqua.in/products" },
-      {
-        property: "og:title",
-        content: "Bottle Filling, Soda & Jar Rinsing Machines | BTech Aqua",
-      },
-      {
-        property: "og:description",
-        content:
-          "Automatic and manual filling machines, soda and goli soda fillers, and jar rinsing machines built for Indian bottling plants.",
-      },
-      { property: "og:image", content: "https://btechaqua.in/og-image.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "BTech Aqua Machine Range" },
-      {
-        name: "twitter:description",
-        content:
-          "Filling, carbonation and jar washing machines for bottling plants.",
-      },
-      { name: "twitter:image", content: "https://btechaqua.in/og-image.jpg" },
-    ],
-    links: [{ rel: "canonical", href: "https://btechaqua.in/products" }],
+    ...pageHead({
+      title: "Bottle Filling, Soda & Jar Rinsing Machines | BTech Aqua",
+      description:
+        "Explore BTech Aqua's machine range: water bottle filling machines, automatic & manual fillers, soda and goli soda filling machines, and 20 L jar rinsing machines.",
+      path: "/products",
+    }),
     scripts: [
       {
         type: "application/ld+json",
@@ -76,13 +49,7 @@ export const Route = createFileRoute("/products")({
               category: "Bottling & Filling Machinery",
               brand: { "@type": "Brand", name: "BTech Aqua" },
               description: m.description,
-              image: "https://btechaqua.in/og-image.jpg",
-              offers: {
-                "@type": "Offer",
-                availability: "https://schema.org/InStock",
-                priceCurrency: "INR",
-                url: "https://btechaqua.in/products",
-              },
+              image: new URL(m.image, "https://btechaqua.in").href,
             },
           })),
         }),

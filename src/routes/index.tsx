@@ -16,48 +16,15 @@ import {
 import heroLine from "@/assets/hero-line.jpg";
 import technicalDetail from "@/assets/machine-automatic-filling.jpg";
 import { machines } from "@/data/machines";
+import { pageHead, SITE_DESCRIPTION } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      {
-        title:
-          "BTech Aqua | Industrial RO Water Purifier Manufacturer in India",
-      },
-      {
-        name: "description",
-        content:
-          "Leading manufacturer of industrial & commercial RO water purifiers in India. Capacities from 250 LPH to 5000+ LPH. Get a custom quote from BTech Aqua today.",
-      },
-      {
-        name: "keywords",
-        content:
-          "industrial RO plant, RO water purifier manufacturer, commercial RO system, water treatment India, 1000 LPH RO plant",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://btechaqua.in/" },
-      {
-        property: "og:title",
-        content: "BTech Aqua | Industrial RO Water Purifier Manufacturer",
-      },
-      {
-        property: "og:description",
-        content:
-          "High-capacity reverse osmosis systems engineered for 24/7 industrial reliability.",
-      },
-      { property: "og:image", content: "https://btechaqua.in/og-image.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content: "BTech Aqua | Industrial RO Water Purifiers",
-      },
-      {
-        name: "twitter:description",
-        content: "Industrial RO systems from 250 LPH to 5000+ LPH.",
-      },
-      { name: "twitter:image", content: "https://btechaqua.in/og-image.jpg" },
-    ],
-    links: [{ rel: "canonical", href: "https://btechaqua.in/" }],
+    ...pageHead({
+      title: "Bottling Machines & Industrial RO Plants | BTech Aqua, Chennai",
+      description: SITE_DESCRIPTION,
+      path: "/",
+    }),
     scripts: [
       {
         type: "application/ld+json",
@@ -66,44 +33,6 @@ export const Route = createFileRoute("/")({
           "@type": "WebSite",
           name: "BTech Aqua",
           url: "https://btechaqua.in/",
-          potentialAction: {
-            "@type": "SearchAction",
-            target: "https://btechaqua.in/products?q={search_term_string}",
-            "query-input": "required name=search_term_string",
-          },
-        }),
-      },
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          mainEntity: [
-            {
-              "@type": "Question",
-              name: "What capacities of RO plants does BTech Aqua manufacture?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "BTech Aqua manufactures industrial and commercial RO water purifiers from 250 LPH up to 5000+ LPH, including custom skid-mounted systems.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "Do you offer installation and AMC service across India?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "Yes. We provide pan-India installation, commissioning, and annual maintenance contracts with 24/7 support.",
-              },
-            },
-            {
-              "@type": "Question",
-              name: "Are BTech Aqua RO plants ISO certified?",
-              acceptedAnswer: {
-                "@type": "Answer",
-                text: "Yes, our manufacturing facility is ISO 9001:2015 certified and every system undergoes multi-stage quality inspection.",
-              },
-            },
-          ],
         }),
       },
     ],
@@ -281,6 +210,8 @@ function HomePage() {
                 <img
                   src={heroLine}
                   alt="BTech Aqua automatic bottling and filling line in production"
+                  width={1280}
+                  height={960}
                   className="absolute inset-0 size-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-secondary/90 via-secondary/20 to-transparent" />
@@ -328,6 +259,8 @@ function HomePage() {
                   <img
                     src={machine.image}
                     alt={`${machine.series} by BTech Aqua`}
+                    width={1024}
+                    height={768}
                     loading="lazy"
                     className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -389,7 +322,9 @@ function HomePage() {
             <div className="relative col-span-12 overflow-hidden rounded-3xl bg-secondary lg:col-span-5 lg:row-span-2">
               <img
                 src={technicalDetail}
-                alt="Close-up of stainless steel RO valves and pressure gauges"
+                alt="Stainless steel automatic bottle filling machine with PLC control panel on a production line"
+                width={1024}
+                height={768}
                 loading="lazy"
                 className="aspect-[4/5] size-full object-cover"
               />

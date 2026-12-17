@@ -2,45 +2,19 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { Award, Users, Factory, Globe, Check } from "lucide-react";
+import { pageHead } from "@/lib/seo";
 
 import facility from "@/assets/facility.jpg";
 import technicalDetail from "@/assets/technical-detail.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
-    meta: [
-      { title: "About BTech Aqua | ISO-Certified RO Plant Manufacturer" },
-      {
-        name: "description",
-        content:
-          "BTech Aqua is an ISO 9001:2015-certified RO water purifier manufacturer in Ahmedabad, India, serving industrial and institutional clients since 2015.",
-      },
-      {
-        name: "keywords",
-        content:
-          "RO manufacturer Ahmedabad, water treatment company India, ISO certified RO plant, BTech Aqua about",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://btechaqua.in/about" },
-      {
-        property: "og:title",
-        content: "About BTech Aqua | ISO-Certified RO Plant Manufacturer",
-      },
-      {
-        property: "og:description",
-        content:
-          "ISO-certified manufacturer of industrial RO systems, based in Ahmedabad, India.",
-      },
-      { property: "og:image", content: "https://btechaqua.in/og-image.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "About BTech Aqua" },
-      {
-        name: "twitter:description",
-        content: "ISO-certified industrial RO manufacturer in India.",
-      },
-      { name: "twitter:image", content: "https://btechaqua.in/og-image.jpg" },
-    ],
-    links: [{ rel: "canonical", href: "https://btechaqua.in/about" }],
+    ...pageHead({
+      title: "About BTech Aqua | Bottling Machinery & RO Plant Manufacturer",
+      description:
+        "BTech Aqua is a Chennai, Tamil Nadu manufacturer of bottling and filling machinery and industrial RO water purification plants, founded in 2016.",
+      path: "/about",
+    }),
     scripts: [
       {
         type: "application/ld+json",
@@ -49,6 +23,7 @@ export const Route = createFileRoute("/about")({
           "@type": "AboutPage",
           name: "About BTech Aqua",
           url: "https://btechaqua.in/about",
+          about: { "@id": "https://btechaqua.in/#organization" },
         }),
       },
     ],
@@ -84,8 +59,7 @@ const values = [
 ];
 
 const milestones = [
-  { year: "2010", event: "BTech Aqua founded in Ahmedabad" },
-  { year: "2014", event: "First 1000 LPH commercial RO system shipped" },
+  { year: "2016", event: "BTech Aqua founded in Chennai" },
   { year: "2018", event: "ISO 9001:2015 certification achieved" },
   { year: "2022", event: "Launched Titan-X enterprise skid line" },
   { year: "2024", event: "Expanded service network to 12 states" },

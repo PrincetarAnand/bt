@@ -16,8 +16,8 @@ export function Footer() {
               </span>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-secondary-foreground/70">
-              Precision-engineered reverse osmosis water purification systems
-              for industrial, commercial, and institutional applications.
+              Bottling and filling machinery and industrial reverse osmosis
+              plants, engineered and built in Chennai.
             </p>
           </div>
 

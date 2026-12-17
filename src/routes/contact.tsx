@@ -11,42 +11,16 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { useState } from "react";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
-    meta: [
-      { title: "Contact BTech Aqua | Get an Industrial RO Plant Quote" },
-      {
-        name: "description",
-        content:
-          "Request a quote, technical proposal or AMC for industrial RO water purifiers. Call +91 97311 81694 or message us on WhatsApp — pan-India service.",
-      },
-      {
-        name: "keywords",
-        content:
-          "RO plant quote, industrial RO price India, water purifier dealer, BTech Aqua contact, RO WhatsApp",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://btechaqua.in/contact" },
-      {
-        property: "og:title",
-        content: "Contact BTech Aqua | Get an Industrial RO Plant Quote",
-      },
-      {
-        property: "og:description",
-        content:
-          "Talk to our engineers for a custom RO water treatment proposal.",
-      },
-      { property: "og:image", content: "https://btechaqua.in/og-image.jpg" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Contact BTech Aqua" },
-      {
-        name: "twitter:description",
-        content: "Get a custom RO plant proposal from our engineers.",
-      },
-      { name: "twitter:image", content: "https://btechaqua.in/og-image.jpg" },
-    ],
-    links: [{ rel: "canonical", href: "https://btechaqua.in/contact" }],
+    ...pageHead({
+      title: "Contact BTech Aqua | Request a Machine or RO Plant Quote",
+      description:
+        "Request a quote for bottle filling, soda filling or jar rinsing machines and industrial RO plants. Call +91 97311 81694 or WhatsApp BTech Aqua, Chennai.",
+      path: "/contact",
+    }),
     scripts: [
       {
         type: "application/ld+json",
@@ -57,13 +31,17 @@ export const Route = createFileRoute("/contact")({
           url: "https://btechaqua.in/contact",
           mainEntity: {
             "@type": "Organization",
+            "@id": "https://btechaqua.in/#organization",
             name: "BTech Aqua",
             telephone: "+91-97311-81694",
-            email: "sales@btechaqua.in",
+            email: "info@btechaqua.in",
             address: {
               "@type": "PostalAddress",
+              streetAddress:
+                "Srinivasa nagar, Plot 226, pammadukulam, Ambattur",
               addressLocality: "Chennai",
               addressRegion: "Tamil Nadu",
+              postalCode: "600052",
               addressCountry: "IN",
             },
           },
@@ -74,12 +52,56 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
 });
 
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as
+  string | undefined;
+
 function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setSubmitted(true);
+    const form = e.currentTarget;
+    setError(null);
+
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setError(
+        "The form isn't configured yet. Please email us at info@btechaqua.in.",
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          ...data,
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New quote request from ${data.company}`,
+          from_name: "BTech Aqua Website",
+          replyto: data.email,
+        }),
+      });
+      const result = await res.json();
+      if (!res.ok || !result.success) {
+        throw new Error(result.message ?? "Submission failed");
+      }
+      form.reset();
+      setSubmitted(true);
+    } catch {
+      setError(
+        "Something went wrong sending your request. Please try again or email info@btechaqua.in.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -234,6 +256,7 @@ function ContactPage() {
                         </label>
                         <input
                           id="company"
+                          name="company"
                           type="text"
                           required
                           className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary"
@@ -249,6 +272,7 @@ function ContactPage() {
                         </label>
                         <input
                           id="email"
+                          name="email"
                           type="email"
                           required
                           className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary"
@@ -267,6 +291,7 @@ function ContactPage() {
                         </label>
                         <input
                           id="phone"
+                          name="phone"
                           type="tel"
                           className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary"
                           placeholder="+91 98765 43210"
@@ -281,6 +306,7 @@ function ContactPage() {
                         </label>
                         <select
                           id="inquiry"
+                          name="inquiry_type"
                           className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary"
                         >
                           <option>New System Installation</option>
@@ -301,6 +327,7 @@ function ContactPage() {
                       </label>
                       <input
                         id="capacity"
+                        name="daily_capacity_liters"
                         type="number"
                         min={0}
                         className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary"
@@ -317,6 +344,7 @@ function ContactPage() {
                       </label>
                       <input
                         id="tds"
+                        name="feed_water_tds_ppm"
                         type="number"
                         min={0}
                         className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary"
@@ -333,6 +361,7 @@ function ContactPage() {
                       </label>
                       <textarea
                         id="message"
+                        name="message"
                         rows={4}
                         required
                         className="w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm text-foreground outline-none transition-colors focus:border-primary focus:ring-1 focus:ring-primary"
@@ -340,11 +369,29 @@ function ContactPage() {
                       />
                     </div>
 
+                    <input
+                      type="checkbox"
+                      name="botcheck"
+                      className="hidden"
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+
+                    {error && (
+                      <p
+                        role="alert"
+                        className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive"
+                      >
+                        {error}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+                      disabled={submitting}
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      Submit Proposal Request
+                      {submitting ? "Sending..." : "Submit Proposal Request"}
                       <ArrowRight className="size-4" />
                     </button>
                   </form>
