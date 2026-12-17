@@ -21,7 +21,7 @@ export const Route = createFileRoute("/about")({
           "RO manufacturer Ahmedabad, water treatment company India, ISO certified RO plant, BTech Aqua about",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://btechaqua.com/about" },
+      { property: "og:url", content: "https://btechaqua.in/about" },
       {
         property: "og:title",
         content: "About BTech Aqua | ISO-Certified RO Plant Manufacturer",
@@ -31,16 +31,16 @@ export const Route = createFileRoute("/about")({
         content:
           "ISO-certified manufacturer of industrial RO systems, based in Ahmedabad, India.",
       },
-      { property: "og:image", content: "https://btechaqua.com/og-image.jpg" },
+      { property: "og:image", content: "https://btechaqua.in/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "About BTech Aqua" },
       {
         name: "twitter:description",
         content: "ISO-certified industrial RO manufacturer in India.",
       },
-      { name: "twitter:image", content: "https://btechaqua.com/og-image.jpg" },
+      { name: "twitter:image", content: "https://btechaqua.in/og-image.jpg" },
     ],
-    links: [{ rel: "canonical", href: "https://btechaqua.com/about" }],
+    links: [{ rel: "canonical", href: "https://btechaqua.in/about" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -48,7 +48,7 @@ export const Route = createFileRoute("/about")({
           "@context": "https://schema.org",
           "@type": "AboutPage",
           name: "About BTech Aqua",
-          url: "https://btechaqua.com/about",
+          url: "https://btechaqua.in/about",
         }),
       },
     ],
@@ -79,7 +79,7 @@ const values = [
     icon: Globe,
     title: "Pan-India Reach",
     description:
-      "From Gujarat to Tamil Nadu, our service network ensures rapid commissioning and after-sales support.",
+      "From Tamil Nadu to across India, our service network ensures rapid commissioning and after-sales support.",
   },
 ];
 
@@ -105,8 +105,8 @@ function AboutPage() {
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
               We are a team of engineers and manufacturers committed to solving
-              water purity challenges at industrial scale. Based in Ahmedabad,
-              Gujarat, BTech Aqua designs and builds reverse osmosis systems
+              water purity challenges at industrial scale. Based in Chennai,
+              Tamil Nadu, BTech Aqua designs and builds reverse osmosis systems
               that keep production lines running and communities healthy.
             </p>
           </div>

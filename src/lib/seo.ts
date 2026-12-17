@@ -1,6 +1,6 @@
 // Centralized SEO constants for BTech Aqua.
 // Update SITE_URL if the primary domain changes.
-export const SITE_URL = "https://btechaqua.com";
+export const SITE_URL = "https://btechaqua.in";
 export const SITE_NAME = "BTech Aqua";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const TWITTER_HANDLE = "@BTechAqua";
@@ -42,10 +42,10 @@ export const LOCAL_BUSINESS_JSONLD = {
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Industrial Estate, Sector 12",
-    addressLocality: "Ahmedabad",
-    addressRegion: "Gujarat",
-    postalCode: "380015",
+    streetAddress: "Srinivasa nagar, Plot 226, pammadukulam, Ambattur",
+    addressLocality: "Chennai",
+    addressRegion: "Tamil Nadu",
+    postalCode: "600052",
     addressCountry: "IN",
   },
   areaServed: ["IN", "AE", "SA", "KE", "BD", "LK"],
