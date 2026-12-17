@@ -31,7 +31,8 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@type": "WebSite",
-          name: "BTech Aqua",
+          name: "B Tech Aqua Products",
+          alternateName: "BTech Aqua",
           url: "https://btechaqua.in/",
         }),
       },
