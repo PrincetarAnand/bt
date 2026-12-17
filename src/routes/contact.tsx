@@ -27,7 +27,7 @@ export const Route = createFileRoute("/contact")({
           "RO plant quote, industrial RO price India, water purifier dealer, BTech Aqua contact, RO WhatsApp",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://btechaqua.com/contact" },
+      { property: "og:url", content: "https://btechaqua.in/contact" },
       {
         property: "og:title",
         content: "Contact BTech Aqua | Get an Industrial RO Plant Quote",
@@ -37,16 +37,16 @@ export const Route = createFileRoute("/contact")({
         content:
           "Talk to our engineers for a custom RO water treatment proposal.",
       },
-      { property: "og:image", content: "https://btechaqua.com/og-image.jpg" },
+      { property: "og:image", content: "https://btechaqua.in/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Contact BTech Aqua" },
       {
         name: "twitter:description",
         content: "Get a custom RO plant proposal from our engineers.",
       },
-      { name: "twitter:image", content: "https://btechaqua.com/og-image.jpg" },
+      { name: "twitter:image", content: "https://btechaqua.in/og-image.jpg" },
     ],
-    links: [{ rel: "canonical", href: "https://btechaqua.com/contact" }],
+    links: [{ rel: "canonical", href: "https://btechaqua.in/contact" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -54,16 +54,16 @@ export const Route = createFileRoute("/contact")({
           "@context": "https://schema.org",
           "@type": "ContactPage",
           name: "Contact BTech Aqua",
-          url: "https://btechaqua.com/contact",
+          url: "https://btechaqua.in/contact",
           mainEntity: {
             "@type": "Organization",
             name: "BTech Aqua",
             telephone: "+91-97311-81694",
-            email: "sales@btechaqua.com",
+            email: "sales@btechaqua.in",
             address: {
               "@type": "PostalAddress",
-              addressLocality: "Ahmedabad",
-              addressRegion: "Gujarat",
+              addressLocality: "Chennai",
+              addressRegion: "Tamil Nadu",
               addressCountry: "IN",
             },
           },
@@ -126,9 +126,11 @@ function ContactPage() {
                       Headquarters
                     </span>
                     <address className="not-italic text-sm leading-relaxed text-foreground">
-                      Industrial Estate Phase II, Plot 42
-                      <br />
-                      Ahmedabad, Gujarat 380001
+                      <span>
+                        Srinivasa nagar, Plot 226, pammadukulam, Ambattur
+                        <br />
+                        Chennai, Tamil Nadu 600052
+                      </span>
                     </address>
                   </div>
                 </div>
@@ -142,7 +144,7 @@ function ContactPage() {
                       Technical Support
                     </span>
                     <p className="font-mono text-sm text-foreground">
-                      +91 79 4402 1100
+                      +91 81244 87002
                     </p>
                   </div>
                 </div>
@@ -177,9 +179,7 @@ function ContactPage() {
                     <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Email
                     </span>
-                    <p className="text-sm text-foreground">
-                      info@btechaqua.com
-                    </p>
+                    <p className="text-sm text-foreground">info@btechaqua.in</p>
                   </div>
                 </div>
 

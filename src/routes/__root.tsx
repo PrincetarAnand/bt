@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  type ErrorComponentProps,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -21,7 +22,8 @@ import {
   LOCAL_BUSINESS_JSONLD,
 } from "@/lib/seo";
 
-const GA_MEASUREMENT_ID = "G-XXXXXXXXXX"; // TODO: replace with your GA4 ID
+const GTM_ID = "GTM-WHS2MFPF";
+const GA_MEASUREMENT_ID = "G-7BXWDY9CTC"; // TODO: replace with your GA4 ID
 
 function NotFoundComponent() {
   return (
@@ -47,7 +49,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -178,6 +180,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           type: "application/ld+json",
           children: JSON.stringify(LOCAL_BUSINESS_JSONLD),
         },
+        {
+          children: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`,
+        },
         // Google Analytics 4 — replace GA_MEASUREMENT_ID above with your ID
         ...(GA_MEASUREMENT_ID && !GA_MEASUREMENT_ID.includes("XXXX")
           ? [
@@ -206,6 +211,14 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
         {children}
         <Scripts />
       </body>

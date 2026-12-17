@@ -35,7 +35,7 @@ export const Route = createFileRoute("/")({
           "industrial RO plant, RO water purifier manufacturer, commercial RO system, water treatment India, 1000 LPH RO plant",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://btechaqua.com/" },
+      { property: "og:url", content: "https://btechaqua.in/" },
       {
         property: "og:title",
         content: "BTech Aqua | Industrial RO Water Purifier Manufacturer",
@@ -45,7 +45,7 @@ export const Route = createFileRoute("/")({
         content:
           "High-capacity reverse osmosis systems engineered for 24/7 industrial reliability.",
       },
-      { property: "og:image", content: "https://btechaqua.com/og-image.jpg" },
+      { property: "og:image", content: "https://btechaqua.in/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
@@ -55,9 +55,9 @@ export const Route = createFileRoute("/")({
         name: "twitter:description",
         content: "Industrial RO systems from 250 LPH to 5000+ LPH.",
       },
-      { name: "twitter:image", content: "https://btechaqua.com/og-image.jpg" },
+      { name: "twitter:image", content: "https://btechaqua.in/og-image.jpg" },
     ],
-    links: [{ rel: "canonical", href: "https://btechaqua.com/" }],
+    links: [{ rel: "canonical", href: "https://btechaqua.in/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -65,10 +65,10 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "BTech Aqua",
-          url: "https://btechaqua.com/",
+          url: "https://btechaqua.in/",
           potentialAction: {
             "@type": "SearchAction",
-            target: "https://btechaqua.com/products?q={search_term_string}",
+            target: "https://btechaqua.in/products?q={search_term_string}",
             "query-input": "required name=search_term_string",
           },
         }),
@@ -299,7 +299,7 @@ function HomePage() {
       </section>
 
       {/* Product Portfolio */}
-      <section className="px-4 py-20 md:px-8 md:py-28">
+      <section className="px-4 pt-0 pb-0 md:px-8 md:pt-0 md:pb-0">
         <div className="mx-auto max-w-7xl">
           <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
@@ -383,7 +383,7 @@ function HomePage() {
       </section>
 
       {/* Engineering Specs — bento */}
-      <section className="px-4 py-20 md:px-8 md:py-28">
+      <section className="px-4 py-10 md:px-8 md:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="grid grid-cols-12 gap-3 md:gap-4">
             <div className="relative col-span-12 overflow-hidden rounded-3xl bg-secondary lg:col-span-5 lg:row-span-2">

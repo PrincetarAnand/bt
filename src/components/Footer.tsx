@@ -83,7 +83,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="size-4 shrink-0 text-primary" />
-                <span>info@btechaqua.com</span>
+                <span>info@btechaqua.in</span>
               </li>
             </ul>
           </div>

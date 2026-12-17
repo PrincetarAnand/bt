@@ -19,7 +19,7 @@ export const Route = createFileRoute("/products")({
           "water bottle filling machine, manual bottle filling machine, soda machine, automatic filling machine, goli soda filling machine, manual filling machine, soda filling machine, jar rinsing machine",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://btechaqua.com/products" },
+      { property: "og:url", content: "https://btechaqua.in/products" },
       {
         property: "og:title",
         content: "Bottle Filling, Soda & Jar Rinsing Machines | BTech Aqua",
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/products")({
         content:
           "Automatic and manual filling machines, soda and goli soda fillers, and jar rinsing machines built for Indian bottling plants.",
       },
-      { property: "og:image", content: "https://btechaqua.com/og-image.jpg" },
+      { property: "og:image", content: "https://btechaqua.in/og-image.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "BTech Aqua Machine Range" },
       {
@@ -37,9 +37,9 @@ export const Route = createFileRoute("/products")({
         content:
           "Filling, carbonation and jar washing machines for bottling plants.",
       },
-      { name: "twitter:image", content: "https://btechaqua.com/og-image.jpg" },
+      { name: "twitter:image", content: "https://btechaqua.in/og-image.jpg" },
     ],
-    links: [{ rel: "canonical", href: "https://btechaqua.com/products" }],
+    links: [{ rel: "canonical", href: "https://btechaqua.in/products" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -51,13 +51,13 @@ export const Route = createFileRoute("/products")({
               "@type": "ListItem",
               position: 1,
               name: "Home",
-              item: "https://btechaqua.com/",
+              item: "https://btechaqua.in/",
             },
             {
               "@type": "ListItem",
               position: 2,
               name: "Machines",
-              item: "https://btechaqua.com/products",
+              item: "https://btechaqua.in/products",
             },
           ],
         }),
@@ -76,12 +76,12 @@ export const Route = createFileRoute("/products")({
               category: "Bottling & Filling Machinery",
               brand: { "@type": "Brand", name: "BTech Aqua" },
               description: m.description,
-              image: "https://btechaqua.com/og-image.jpg",
+              image: "https://btechaqua.in/og-image.jpg",
               offers: {
                 "@type": "Offer",
                 availability: "https://schema.org/InStock",
                 priceCurrency: "INR",
-                url: "https://btechaqua.com/products",
+                url: "https://btechaqua.in/products",
               },
             },
           })),
